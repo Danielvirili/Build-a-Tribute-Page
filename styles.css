@@ -1,0 +1,226 @@
+/* ===========================
+   VARIABLES & RESET
+   =========================== */
+:root {
+  --bg: #f9f6f0;
+  --card: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #7a7065;
+  --gold: #c8922a;
+  --gold-light: #fdf3e3;
+  --blue: #1d3f7a;
+  --border: #e8e2d8;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+}
+ 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  padding: 2.5rem 1rem 4rem;
+}
+ 
+/* ===========================
+   MAIN CONTAINER
+   =========================== */
+#main {
+  max-width: 680px;
+  margin: 0 auto;
+  animation: fadeIn 0.7s ease both;
+}
+ 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* ===========================
+   HERO HEADER
+   =========================== */
+.hero {
+  text-align: center;
+  padding: 1rem 0 2.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+ 
+.hero-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+ 
+#title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+ 
+.hero-dates {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+ 
+/* ===========================
+   IMAGE
+   =========================== */
+#img-div {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+ 
+#image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  width: 100%;
+  object-fit: contain;
+  max-height: 420px;
+}
+ 
+#img-caption {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-style: italic;
+}
+ 
+/* ===========================
+   TRIBUTE INFO
+   =========================== */
+#tribute-info {
+  margin-bottom: 2.5rem;
+}
+ 
+#tribute-info h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--blue);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--gold);
+  display: inline-block;
+}
+ 
+.timeline {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+ 
+.timeline li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  font-size: 0.92rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+ 
+.timeline li:last-child {
+  border-bottom: none;
+}
+ 
+.timeline span {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 42px;
+  flex-shrink: 0;
+}
+ 
+/* ===========================
+   QUOTE
+   =========================== */
+.quote-block {
+  background: var(--gold-light);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+ 
+blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.6;
+  margin-bottom: 0.6rem;
+}
+ 
+cite {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+ 
+/* ===========================
+   TRIBUTE LINK
+   =========================== */
+.link-wrap {
+  text-align: center;
+}
+ 
+#tribute-link {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  padding: 0.7rem 1.75rem;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+ 
+#tribute-link:hover {
+  background: var(--blue);
+  color: #fff;
+  transform: translateY(-2px);
+}
+ 
+/* ===========================
+   MEDIA QUERIES
+   =========================== */
+@media (max-width: 480px) {
+  #image {
+    max-height: 280px;
+  }
+ 
+  .timeline li {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+ 
+  blockquote {
+    font-size: 0.95rem;
+  }
+}
